@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr SK Shahriar Ahmed - Consultant Dermatologist</title>
+    <style>
+        :root {
+            --primary-color: #2d5f6e;
+            --secondary-color: #4a8fa8;
+            --accent-color: #e8f4f8;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --border-color: #e0e0e0;
+            --success-color: #27ae60;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #f0f9fc 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .specialization {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .specialization strong {
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .credentials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .credential-card {
+            background: var(--accent-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .credential-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .credential-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 2rem;
+            background: var(--accent-color);
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Clinics Section */
+        .clinics {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .clinics-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .clinics h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .clinic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .clinic-card {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: border-color 0.3s;
+        }
+
+        .clinic-card:hover {
+            border-color: var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .clinic-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .clinic-detail {
+            margin: 1rem 0;
+            padding: 0.8rem;
+            background: var(--accent-color);
+            border-radius: 8px;
+        }
+
+        .clinic-detail label {
+            display: block;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .clinic-detail p {
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .phone-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .phone-link:hover {
+            color: var(--primary-color);
+        }
+
+        .qr-section {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .qr-section p {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .qr-image {
+            width: 120px;
+            height: 120px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 5px;
+            background: white;
+        }
+
+        .qr-image-large {
+            width: 180px;
+            height: 180px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 5px;
+            background: white;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 2rem;
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .contact h2 {
+            grid-column: 1 / -1;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-item p {
+            opacity: 0.9;
+        }
+
+        .contact-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .contact-link:hover {
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a3a42;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Credentials Section */
+        .credentials-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, var(--accent-color) 100%);
+        }
+
+        .credentials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .credentials-section h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .cred-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .cred-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .cred-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .cred-card ul li {
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .cred-card ul li strong {
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">Dr SK Shahriar Ahmed</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#credentials">Credentials</a></li>
+                <li><a href="#clinics">Clinics</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Welcome to Your Dermatology Expert</h1>
+                <p>Specialized care for all skin, hair, and nail concerns</p>
+                <div class="specialization">
+                    <p>🎓 <strong>Consultant Dermatologist</strong></p>
+                    <p>Calcutta National Medical College & Hospital</p>
+                </div>
+                <div class="specialization">
+                    <p>🔬 <strong>Research Focus:</strong></p>
+                    <p>Immunodermatology, Allergy, Urticaria, Eczema, Psoriasis</p>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/a55e0efd-6dd4-4d19-a207-903d0a6b2266" alt="Dr SK Shahriar Ahmed">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-container">
+            <h2>Professional Profile</h2>
+            <div class="credentials">
+                <div class="credential-card">
+                    <h3>🎓 Qualifications</h3>
+                    <p><strong>MBBS</strong> - Calcutta National Medical College<br>
+                    <strong>MD (DVL)</strong> - Bankura Sammilani Medical College<br>
+                    <strong>DNB</strong> - National Board of Examinations<br>
+                    <strong>PhD Scholar</strong> - DY Patil Medical College</p>
+                </div>
+                <div class="credential-card">
+                    <h3>🏆 Recognition</h3>
+                    <p><strong>NB Das Memorial Award:</strong> University Topper in MD-DVL, West Bengal University of Health Sciences<br>
+                    <strong>Amarkant Jha Gold Medal Award:</strong> Best Paper Award, Dermazone East 2019<br>
+                    <strong>Travel Grant:</strong> World Congress of Itch, Heidelberg, Germany 2025<br>
+                    <strong>EADV Congress Scholar:</strong> Paris 2025<br>
+                    <strong>Multiple IADVL Awards:</strong> Excellence in Dermatosurgery<br>
+                    <strong>Member:</strong> IADVL, EADV, FAAD, EAACI</p>
+                </div>
+                <div class="credential-card">
+                    <h3>💼 Experience & Skills</h3>
+                    <p><strong>8+ Years</strong> as Consultant Dermatologist<br>
+                    <strong>Expert in:</strong> Immunodermatology, JAK Inhibitors, IL-17 Blockers<br>
+                    <strong>Procedural Skills:</strong> Laser, Dermatosurgery, Injectables<br>
+                    <strong>Research:</strong> Chronic Urticaria, Atopic Dermatitis, Psoriasis<br>
+                    <strong>Certifications:</strong> IMMAST Fellowship Dermatosurgery, Facial Aesthetics<br>
+                    <strong>Training:</strong> ICMR Biomedical Research, Advanced Data Visualization</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="services-container">
+            <h2>Comprehensive Dermatology Services</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">🩹</div>
+                    <h3>General Dermatology</h3>
+                    <p>Complete care for all skin conditions including infections and inflammatory disorders</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💇</div>
+                    <h3>Hair Disorders</h3>
+                    <p>Treatment for hair loss, alopecia, and scalp conditions with advanced therapies</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💅</div>
+                    <h3>Nail Disorders</h3>
+                    <p>Nail surgery and treatment for fungal infections and nail diseases</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔬</div>
+                    <h3>Allergy & Immunology</h3>
+                    <p>Specialized care for urticaria, eczema, and allergic reactions</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Biologics & JAK Inhibitors</h3>
+                    <p>Advanced immunotherapy for severe dermatological conditions</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Aesthetic Procedures</h3>
+                    <p>Botulinum toxin, dermal fillers, skin boosters, and chemical peels</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔆</div>
+                    <h3>Laser Treatments</h3>
+                    <p>Advanced laser therapy for pigmentation, hair removal, and skin resurfacing</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✂️</div>
+                    <h3>Dermatosurgery</h3>
+                    <p>Expert surgical management of scar revision and skin lesions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Publications Section -->
+    <section id="credentials" class="credentials-section">
+        <div class="credentials-container">
+            <h2>Certifications & Academic Contributions</h2>
+            <div class="cred-grid">
+                <div class="cred-card">
+                    <h3>🏅 Certifications & Fellowships</h3>
+                    <ul style="list-style: none; padding: 0; text-align: left;">
+                        <li><strong>IMMAST Fellowship</strong> - Dermatosurgery (2022)</li>
+                        <li><strong>ICMR/NIE Certification</strong> - Biomedical Research (2022)</li>
+                        <li><strong>IMMAST Fellowship</strong> - Facial Aesthetics (2024)</li>
+                        <li><strong>Advanced Data Visualisation</strong> Certificate (2025)</li>
+                        <li><strong>AI for Clinical Professionals</strong> Certificate (2025)</li>
+                    </ul>
+                </div>
+                <div class="cred-card">
+                    <h3>📚 Book Chapters & Publications</h3>
+                    <ul style="list-style: none; padding: 0; text-align: left;">
+                        <li><strong>Yearbook of Urticaria 2025</strong> - Associate Editor</li>
+                        <li><strong>OSCE Clinical Examination</strong> - Associate Editor</li>
+                        <li><strong>Decision Making in Skin Allergies</strong> - Contributing Author</li>
+                        <li><strong>Clinical Focus on Dermatology: OSCE 2026</strong> - Multiple chapters on Immunodermatology, Infections</li>
+                        <li><strong>25+ Peer-Reviewed Research Publications</strong> in prestigious international journals including Clinical & Experimental Dermatology, Cureus, International Journal of Dermatology, Indian Journal of Dermatology</li>
+                    </ul>
+                </div>
+                <div class="cred-card">
+                    <h3>🌍 International Presentations</h3>
+                    <ul style="list-style: none; padding: 0; text-align: left;">
+                        <li><strong>32nd EADV Congress</strong> - Berlin, 2023 | Poster Presentation</li>
+                        <li><strong>25th World Congress of Dermatology</strong> - Singapore, 2023 | Oral & Poster Presentations</li>
+                        <li><strong>33rd EADV Congress</strong> - Amsterdam, 2024 | Poster Presentation</li>
+                        <li><strong>World Congress of Itch</strong> - Heidelberg, Germany, 2025 | Travel Grant Awardee</li>
+                        <li><strong>EADV Congress 2025</strong> - Paris | IADVL Scholar</li>
+                        <li><strong>Dermacon 2019, 2020, 2023</strong> - Multiple Award-Winning Presentations on Urticaria & Immunodermatology</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinics Section -->
+    <section id="clinics" class="clinics">
+        <div class="clinics-container">
+            <h2>Visit Our Clinics</h2>
+            <div class="clinic-grid">
+                <!-- Wizderm Clinic -->
+                <div class="clinic-card">
+                    <h3>📍 Wizderm (Shakespeare Sarani)</h3>
+                    
+                    <div class="clinic-detail">
+                        <label>Consultation Hours:</label>
+                        <p>Saturday: 1:00 PM - 3:00 PM</p>
+                    </div>
+
+                    <div class="clinic-detail">
+                        <label>Address:</label>
+                        <p>1st Floor, Onex Square<br>Shakespeare Sarani<br>Kolkata 17</p>
+                    </div>
+
+                    <div class="clinic-detail">
+                        <label>Call for Appointment:</label>
+                        <p><a href="tel:9007574000" class="phone-link">📞 9007574000</a></p>
+                    </div>
+
+                    <div class="qr-section">
+                        <p>Scan for Google Reviews</p>
+                        <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/70658395-b476-4f57-998c-440c164c14e5" alt="Wizderm Google Review QR" class="qr-image-large">
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">Wizderm QR</p>
+                    </div>
+                </div>
+
+                <!-- Meghna Diagnostics Clinic -->
+                <div class="clinic-card">
+                    <h3>📍 Meghna Diagnostics (Barasat)</h3>
+                    
+                    <div class="clinic-detail">
+                        <label>Consultation Hours:</label>
+                        <p>Tuesday: 6:00 PM - 7:00 PM<br>
+                        Wednesday: 4:00 PM - 5:00 PM<br>
+                        Friday: 4:00 PM - 5:00 PM<br>
+                        Saturday: 5:00 PM - 7:00 PM</p>
+                    </div>
+
+                    <div class="clinic-detail">
+                        <label>Address:</label>
+                        <p>Jessore Road<br>Barasat<br>Beside Eco Hospital</p>
+                    </div>
+
+                    <div class="clinic-detail">
+                        <label>Call for Appointment:</label>
+                        <p><a href="tel:9830344689" class="phone-link">📞 98303 44689</a></p>
+                    </div>
+
+                    <div class="qr-section">
+                        <p>Scan for Google Reviews</p>
+                        <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/95317a6a-62f3-42ec-9e7f-814380149909" alt="Meghna Google Review QR" class="qr-image-large">
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">Meghna QR</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <h2>Get in Touch</h2>
+            
+            <div class="contact-item">
+                <h3>📧 Email</h3>
+                <p><a href="mailto:shahriar.mdderma@gmail.com" class="contact-link">shahriar.mdderma@gmail.com</a></p>
+            </div>
+
+            <div class="contact-item">
+                <h3>📱 Phone</h3>
+                <p><a href="tel:+918335835355" class="contact-link">+91 8335835355</a></p>
+            </div>
+
+            <div class="contact-item">
+                <h3>🏥 Affiliation</h3>
+                <p>Consultant Dermatologist<br>Calcutta National Medical College & Hospital</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Dr SK Shahriar Ahmed. All rights reserved. | Consultant Dermatologist, Kolkata</p>
+    </footer>
+</body>
+</html>
